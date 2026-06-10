@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Formativa - Semana 1: Fundamentos de la comunicación efectiva y la empatía</title>
+    <style>
+        :root {
+            --verde-principal: #008453;
+            --verde-oscuro: #005c3a;
+            --verde-claro: #e6f3ed;
+            --gris-oscuro: #333333;
+            --gris-claro: #f8f9fa;
+            --blanco: #ffffff;
+            --correcto: #2e7d32;
+            --incorrecto: #c62828;
+            --borde: #cccccc;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gris-oscuro);
+            background-color: var(--gris-claro);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--verde-oscuro);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .instrucciones {
+            background-color: var(--blanco);
+            border-left: 5px solid var(--verde-principal);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .pregunta-card {
+            background-color: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .pregunta-texto {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contexto {
+            margin-bottom: 1rem;
+            font-style: normal;
+        }
+
+        .opciones {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .opcion-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .opcion-label {
+            display: block;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--borde);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .opcion-label:hover {
+            background-color: var(--gris-claro);
+            border-color: var(--verde-principal);
+        }
+
+        .opcion-item input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        /* Estados una vez respondido */
+        .respondido .opcion-label {
+            pointer-events: none;
+        }
+
+        .respondido .opcion-label.correcta-marcada {
+            background-color: #e8f5e9;
+            border-color: var(--correcto);
+            color: var(--correcto);
+            font-weight: bold;
+        }
+
+        .respondido .opcion-label.incorrecta-marcada {
+            background-color: #ffebee;
+            border-color: var(--incorrecto);
+            color: var(--incorrecto);
+        }
+
+        .respondido .opcion-label.correcta-no-marcada {
+            border-color: var(--correcto);
+            color: var(--correcto);
+            font-weight: bold;
+            border-style: dashed;
+        }
+
+        .retroalimentacion {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .retro-correcta {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--correcto);
+            color: #1b5e20;
+        }
+
+        .retro-incorrecta {
+            background-color: #ffebee;
+            border-left: 5px solid var(--incorrecto);
+            color: #b71c1c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666666;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--borde);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Evaluación Formativa</h1>
+        <p>Semana 1: Fundamentos de la comunicación efectiva y la empatía</p>
+    </header>
+
+    <div class="container">
+        <div class="instrucciones">
+            <strong>Estimado/a estudiante:</strong><br>
+            El presente instrumento constituye una actividad evaluativa de carácter formativo, diseñada para retroalimentar su proceso de aprendizaje y prepararle para la evaluación sumativa de la asignatura. Las preguntas se fundamentan en minicasos y dilemas éticos propios de entornos organizacionales e industriales reales, lo que requerirá de su parte un análisis crítico y una distinción conceptual precisa. Las respuestas y su respectiva retroalimentación se desplegarán inmediatamente tras contestar cada pregunta.
+        </div>
+
+        <form id="cuestionario">
+            
+            <div class="pregunta-card" id="p1-container">
+                <div class="pregunta-texto">Pregunta 1</div>
+                <div class="contexto">Durante una reunión técnica híbrida en una empresa de servicios, una profesional de la ingeniería expone una propuesta de optimización de procesos. Dos de sus colegas varones conversan en paralelo sobre un partido de fútbol mientras ella habla, y al finalizar la presentación, el supervisor directo le solicita a un ingeniero de la mesa que sintetice la idea de su colega para "ver si es viable". ¿Qué fenómeno comunicacional y ético se evidencia de forma prioritaria en este escenario organizacional?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p1" value="A"> A) Una barrera física derivada de la naturaleza híbrida de la reunión de trabajo.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p1" value="B"> B) Una barrera semántica ocasionada por el uso de tecnicismos excesivamente complejos por parte de la expositora.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p1" value="C"> C) Una barrera psicosocial manifestada a través de la invisibilización y el menoscabo de la autoridad comunicacional de la ingeniera.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p1" value="D"> D) Un proceso regular de retroalimentación interna que busca asegurar la calidad de la propuesta técnica.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p1" value="E"> E) Una estrategia de gestión del diálogo orientada a dinamizar los turnos de habla dentro del equipo.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p1"></div>
+            </div>
+
+            <div class="pregunta-card" id="p2-container">
+                <div class="pregunta-texto">Pregunta 2</div>
+                <div class="contexto">Un instituto profesional emite un comunicado institucional dirigido a su cuerpo docente con la siguiente redacción: "Los profesores de la escuela técnica deberán coordinar con sus respectivos directores el ingreso de las actas de notas antes del viernes". Al evaluar la estructura lingüística desde una perspectiva de comunicación inclusiva, ¿cuál es el efecto directo del uso del masculino genérico en este entorno académico?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p2" value="A"> A) Optimizar los procesos de decodificación del mensaje mediante el uso de formas lingüísticas convencionales.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p2" value="B"> B) Generar una barrera semántica que puede dificultar que todas las personas se sientan representadas en el mensaje.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p2" value="C"> C) Asegurar el cumplimiento estricto de las directrices técnicas de los manuales de inducción tradicionales.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p2" value="D"> D) Establecer una barrera de carácter fisiológico que impide la comprensión del orden cronológico de la tarea.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p2" value="E"> E) Favorecer una redacción uniforme al utilizar una única forma de referencia para el conjunto del personal.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p2"></div>
+            </div>
+
+            <div class="pregunta-card" id="p3-container">
+                <div class="pregunta-texto">Pregunta 3</div>
+                <div class="contexto">En el marco de un proyecto de transformación digital, el líder de un área operativa interrumpe de manera sistemática las intervenciones de las analistas jóvenes de su equipo, argumentando que sus aportes carecen de fundamento empírico debido a su falta de experiencia en terreno. No obstante, valida de forma inmediata los mismos argumentos cuando son expuestos por supervisores de mayor antigüedad jerárquica. Desde el marco conceptual de Pérez Rodríguez (2023), ¿qué dimensión del proceso comunicativo se encuentra debilitada en las analistas debido a esta práctica directiva?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p3" value="A"> A) La competencia técnica disciplinal para estructurar argumentos claros.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p3" value="B"> B) La gestión del canal tecnológico utilizado para el intercambio de datos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p3" value="C"> C) La autoridad comunicacional del equipo, entendida como el reconocimiento y legitimidad de la palabra basados en el respeto mutuo.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p3" value="D"> D) El registro lingüístico formal que exige la interacción en la educación superior y la empresa.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p3" value="E"> E) La retroalimentación explícita que valida el canal de transmisión de datos técnicos.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p3"></div>
+            </div>
+
+            <div class="pregunta-card" id="p4-container">
+                <div class="pregunta-texto">Pregunta 4</div>
+                <div class="contexto">Durante un taller presencial de inducción en prevención de riesgos, un relator recurre de forma persistente a expresiones como "los hombres de la faena" y "los viejos del norte" para describir los protocolos de seguridad minera, en un auditorio integrado por un treinta por ciento de mujeres operadoras. Al finalizar, ellas manifiestan una baja identificación con los contenidos y desatención durante la jornada. De acuerdo con la perspectiva ética de Rita Segato, ¿cómo se tipifica la conducta comunicativa del relator?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p4" value="A"> A) Una distorsión semántica menor corregible mediante la entrega de un glosario técnico al inicio de la sesión.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p4" value="B"> B) Un mecanismo de violencia simbólica que invisibiliza a un grupo social determinado dentro del entorno laboral.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p4" value="C"> C) Una barrera de carácter fisiológico que altera los niveles de atención de la audiencia en entornos cerrados.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p4" value="D"> D) Una aplicación adecuada del registro técnico minero que prioriza la identidad histórica de la disciplina.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p4" value="E"> E) Una interferencia física que restringe la propagación acústica del mensaje técnico en el aula.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p4"></div>
+            </div>
+
+            <div class="pregunta-card" id="p5-container">
+                <div class="pregunta-texto">Pregunta 5</div>
+                <div class="contexto">Un supervisor del área de logística recibe a un técnico de mantenimiento que viene a reportar una falla crítica en los montacargas. Mientras el técnico detalla el origen del desperfecto, el supervisor revisa su teléfono móvil, asiente con la cabeza de forma mecánica y, apenas el técnico hace una pausa, le responde: "Entiendo, pero lo urgente hoy es despachar el contenedor de la zona cuatro, así que deja eso para mañana". ¿Qué pilar de la interacción comunicativa eficaz ha sido vulnerado por el supervisor?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p5" value="A"> A) La asertividad en la entrega de órdenes imperativas hacia el personal subalterno.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p5" value="B"> B) La escucha activa, específicamente en su dimensión de otorgar un acto de presencia, cuidado y sintonía emocional con el emisor.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p5" value="C"> C) La definición del contexto social y técnico que rodea la cadena de suministros de la organización.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p5" value="D"> D) El uso de un canal digital bidireccional que asegure el almacenamiento de los reportes técnicos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p5" value="E"> E) La agencia comunicacional orientada al cuestionamiento de las jerarquías operativas tradicionales.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p5"></div>
+            </div>
+
+            <div class="pregunta-card" id="p6-container">
+                <div class="pregunta-texto">Pregunta 6</div>
+                <div class="contexto">Una jefa de proyectos de software libre nota que en los canales virtuales de comunicación interna se ha vuelto habitual el uso de expresiones corporativas androcéntricas como "los coordinadores" para interpelar a jefaturas compuestas mayoritariamente por mujeres. Al proponer la sustitución por términos colectivos como "las coordinaciones" o "el equipo de coordinación", un supervisor objeta la medida argumentando que es una modificación superflua que ralentiza la redacción técnica. Desde la perspectiva del tejido social de la comunicación, ¿cuál es la justificación ética para sostener la postura de la jefa de proyectos?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p6" value="A"> A) Adecuar el manual interno a las imposiciones gramaticales vigentes de las academias de la lengua.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p6" value="B"> B) Aumentar la velocidad de decodificación de los informes de gestión por parte del personal técnico.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p6" value="C"> C) Reconocer que el lenguaje crea la realidad y que nombrar la diversidad de manera explícita es un requisito ético para la equidad laboral.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p6" value="D"> D) Implementar un código lingüístico androcéntrico que consolide las estructuras tradicionales de la empresa.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p6" value="E"> E) Establecer una barrera semántica selectiva para registrar el acceso a la toma de decisiones críticas.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p6"></div>
+            </div>
+
+            <div class="pregunta-card" id="p7-container">
+                <div class="pregunta-texto">Pregunta 7</div>
+                <div class="contexto">Al planificar una presentación oral dirigida al directorio de una institución de comercio exterior, un equipo de analistas debate sobre el registro lingüístico que se debe emplear. Uno de los integrantes propone utilizar la misma estructura y modismos informales que emplean de forma interna en sus grupos de mensajería privada, argumentando que de ese modo demostrarán autenticidad. ¿Qué principio fundamental de la expresión oral profesional se opone a esta propuesta?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p7" value="A"> A) La necesidad de mantener la agresión comunicacional para imponer términos comerciales complejos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p7" value="B"> B) La adecuación del registro lingüístico al contexto social y a las necesidades disciplinares de la audiencia.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p7" value="C"> C) La mantención del masculino genérico como norma invariable para asegurar la seriedad del debate directivo.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p7" value="D"> D) La supresión absoluta de la fase de apertura para dar inicio inmediato al desarrollo de los datos cuantitativos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p7" value="E"> E) El uso exclusivo de barreras semánticas para restringir la retroalimentación por parte de los clientes externos.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p7"></div>
+            </div>
+
+            <div class="pregunta-card" id="p8-container">
+                <div class="pregunta-texto">Pregunta 8</div>
+                <div class="contexto">Un colaborador técnico se encuentra sobrepasado por la asignación de tareas extraordinarias al cierre de la jornada en una planta de procesos. Al ser instruido para asumir un tercer turno consecutivo sin previo aviso, responde a su jefatura de forma sumisa: "Bueno, si no queda otra opción, yo me quedo, no se preocupe por mis planes familiares". De acuerdo con las dinámicas interactivas revisadas, ¿en qué extremo conductual se posiciona la respuesta del trabajador?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p8" value="A"> A) En el extremo de la agresividad, al manipular emocionalmente al emisor mediante el uso del reproche familiar.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p8" value="B"> B) En el pilar de la empatía situacional, al postergar las metas individuales en favor del clima organizacional.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p8" value="C"> C) En el extremo de la pasividad, al silenciar sus necesidades y vulnerar sus propios límites por temor a generar tensión.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p8" value="D"> D) En el ejercicio ético de la autoridad comunicacional legítima dentro de los entornos laborales dinámicos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p8" value="E"> E) En la aplicación metodológica del parafraseo técnico para optimizar la toma de decisiones críticas.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p8"></div>
+            </div>
+
+            <div class="pregunta-card" id="p9-container">
+                <div class="pregunta-texto">Pregunta 9</div>
+                <div class="contexto">En el contexto de una auditoría interna de procesos logísticos, el auditor jefe interroga a un técnico encargado de bodega sobre ciertas discrepancias en los inventarios digitales. El técnico intenta explicar el desfase argumentando fallas intermitentes en la conectividad de las tablets portátiles, pero el auditor le interrumpe manifestando: "No me des excusas operativas; lo que ocurre es que el personal de bodega de menor edad tiende a omitir los registros manuales por comodidad". ¿Qué fenómeno interfiere en el proceso de escucha activa del auditor?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p9" value="A"> A) Una barrera semántica derivada de la jerga local utilizada por el bodeguero.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p9" value="B"> B) Una distorsión física provocada por la inestabilidad de las tablets del centro logístico.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p9" value="C"> C) Un ruido cognitivo fundamentado en estereotipos y prejuicios de edad que anula la suspensión del juicio e impide un entendimiento compartido.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p9" value="D"> D) Una correcta aplicación de la gestión de la interacción para dinamizar la fiscalización de los procesos.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p9" value="E"> E) La validación inmediata del canal de transmisión empleado por el departamento de sistemas.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p9"></div>
+            </div>
+
+            <div class="pregunta-card" id="p10-container">
+                <div class="pregunta-texto">Pregunta 10</div>
+                <div class="contexto">Un grupo de profesionales de la educación superior redacta los lineamientos para el desarrollo de actividades evaluativas sumativas. El borrador original establece: "Los coordinadores académicos y los directores de carrera revisarán que los alumnos ingresen a la plataforma virtual oportunamente". ¿Cuál de las siguientes propuestas de reformulación aplica de manera óptima las estrategias conjuntas de desdoblamiento y uso de sustantivos colectivos neutros?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p10" value="A"> A) "Los coordinadores, las coordinadoras, los directores y las directoras revisarán que los alumnos y alumnas ingresen".</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p10" value="B"> B) "Las coordinaciones académicas y las direcciones de carrera supervisarán que el estudiantado acceda a la plataforma virtual oportunamente".</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p10" value="C"> C) "Todes les coordinadores y directores revisarán que el alumnado entre a las salas virtuales según lo previsto".</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p10" value="D"> D) "La jefatura máxima controlará el ingreso de los usuarios a la red interna de la institución los días asignados".</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p10" value="E"> E) "Quienes coordinan y dirigen las carreras vigentes verán que los hombres y mujeres asistan a las actividades".</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p10"></div>
+            </div>
+
+            <div class="pregunta-card" id="p11-container">
+                <div class="pregunta-texto">Pregunta 11</div>
+                <div class="contexto">Al interior de un departamento de control de calidad, un supervisor promueve de forma sistemática la resolución de discrepancias mediante la concertación grupal, solicitando el parecer técnico del personal operativo antes de emitir un veredicto definitivo. Asimismo, evita la creación de subgrupos de poder en chats informales de mensajería. Desde la perspectiva de las dinámicas comunicativas inclusivas, ¿qué principio ético promueve esta jefatura?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p11" value="A"> A) La consolidación de barreras psicosociales orientadas a robustecer el control simbólico del taller.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p11" value="B"> B) La consistencia ética entre los espacios formales e informales combinada con la horizontalidad en las interacciones del equipo.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p11" value="C"> C) La preservación del androcentrismo comunicativo como eje de la productividad y la disciplina interna.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p11" value="D"> D) El uso restrictivo de canales digitales para limitar la retroalimentación espontánea de las trabajadoras.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p11" value="E"> E) La imposition unilateral de criterios técnicos sin necesidad de validación epistémica por parte del entorno.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p11"></div>
+            </div>
+
+            <div class="pregunta-card" id="p12-container">
+                <div class="pregunta-texto">Pregunta 12</div>
+                <div class="contexto">Un analista del área de operaciones asiste a una sesión de capacitación sobre nuevos sistemas de gestión ambiental. El relator corporativo expone las directrices utilizando tecnicismos anglosajones avanzados y citas normativas internacionales de derecho ecológico sin ofrecer un glosario explicativo o ejemplos contextualizados. Al concluir la jornada, el analista no logra identificar los cambios específicos aplicables a su labor diaria en la planta. ¿Qué clase de barrera comunicacional se ha verificado prioritariamente en esta actividad formativa?</div>
+                <ul class="opciones">
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p12" value="A"> A) Física, motivada por deficiencias estructurales en las plataformas informáticas de la planta.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p12" value="B"> B) Psicosocial, debida a prejuicios explícitos relativos a la orientación sexual o identidad de género del emisor.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p12" value="C"> C) Semántica, producida por el empleo de un código excesivamente técnico y especializado que impide al receptor decodificar el significado real del mensaje.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p12" value="D"> D) Fisiológica, causada por limitaciones en las capacidades sensoriales del personal de operaciones de la empresa.</label></li>
+                    <li class="opcion-item"><label class="opcion-label"><input type="radio" name="p12" value="E"> E) Psicológica, originada por un rechazo consciente y sistemático de los trabajadores hacia la transformación digital.</label></li>
+                </ul>
+                <div class="retroalimentacion" id="retro-p12"></div>
+            </div>
+
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2026 Instituto Profesional IACC. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        const respuestasCorrectas = {
+            p1: 'C',
+            p2: 'B',
+            p3: 'C',
+            p4: 'B',
+            p5: 'B',
+            p6: 'C',
+            p7: 'B',
+            p8: 'C',
+            p9: 'C',
+            p10: 'B',
+            p11: 'B',
+            p12: 'C'
+        };
+
+        const retroalimentaciones = {
+            p1: 'Recuerda que la interrupción, la distracción selectiva y la transferencia de la validación de una idea hacia un par varón configuran una barrera psicosocial arraigada en sesgos de género que restan legitimidad a la palabra de las profesionales.',
+            p2: 'Recuerda que el uso del masculino genérico evoca predominantemente imágenes de varones en la mente de quien escucha, funcionando como una barrera semántica que asume lo masculino como lo universal y excluye a las identidades diversas.',
+            p3: 'Recuerda que la autoridad comunicacional es el reconocimiento de la palabra basado en la asertividad y el respeto a la dignidad del emisor; al ser cuestionadas por prejuicios de edad o jerarquía, se les priva de dicha legitimidad epistémica.',
+            p4: 'Recuerda que la comunicación ética exige rechazar la reproducción de la violencia simbólica que margina a ciertos colectivos; el uso de fórmulas androcéntricas naturalizadas niega la presencia de las operadoras en el espacio profesional.',
+            p5: 'Recuerda que la escucha activa no consiste en oír pasivamente o asentir de forma mecánica, sino en un acto de cuidado y presencia que valida las ideas y sentimientos del interlocutor, suspendiendo la evaluación interna inmediata.',
+            p6: 'Recuerda que la comunicación es un tejido social vivo y que lo que no se nombra se invisibiliza; por ende, el uso de términos colectivos es una estrategia de justicia que elimina la falsa neutralidad androcéntrica.',
+            p7: 'Recuerda que toda presentación oral profesional de alto impacto requiere adecuar rigurosamente el registro al contexto organizativo y técnico de los receptores, ya que el público y el propósito determinan la estructura adecuada.',
+            p8: 'Recuerda que la asertividad es el punto de equilibrio entre dos extremos; la conducta pasiva se caracteriza por la incapacidad de establecer límites firmes o decir "NO", postergando los valores personales ante la autoridad.',
+            p9: 'Recuerda que los estereotipos actúan como ruido cognitivo que filtra la información entrante; al juzgar anticipadamente al emisor por su edad, el auditor destruye la escucha activa y resta valor a los datos técnicos aportados.',
+            p10: 'Recuerda que la combinación de desdoblamientos conceptuales abstractos ("coordinaciones/direcciones") con sustantivos colectivos que agrupan identidades ("estudiantado") disuelve la falsa neutralidad androcéntrica de forma fluida y técnica.',
+            p11: 'Recuerda que la horizontalidad y la erradicación de facciones exclusivas en canales informales fortalecen la seguridad psicológica y la equidad relacional, resguardando el clima organizacional.',
+            p12: 'Recuerda que las barreras semánticas surgen cuando emisor y receptor no comparten los significados de los signos o palabras; el uso de tecnicismos complejos sin contextualización excluye al personal operativo del entendimiento compartido.'
+        };
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const nombrePregunta = this.name;
+                const valorSeleccionado = this.value;
+                const contenedor = document.getElementById(`${nombrePregunta}-container`);
+                const retroDiv = document.getElementById(`retro-${nombrePregunta}`);
+                const valorCorrecto = respuestasCorrectas[nombrePregunta];
+
+                // Bloquear futuras selecciones en esta pregunta
+                contenedor.classList.add('respondido');
+
+                // Evaluar opciones visualmente
+                const opcionesLabels = contenedor.querySelectorAll('.opcion-label');
+                opcionesLabels.forEach(label => {
+                    const input = label.querySelector('input');
+                    if (input.value === valorCorrecto) {
+                        if (input.checked) {
+                            label.classList.add('correcta-marcada');
+                        } else {
+                            label.classList.add('correcta-no-marcada');
+                        }
+                    } else if (input.checked && input.value !== valorCorrecto) {
+                        label.classList.add('incorrecta-marcada');
+                    }
+                });
+
+                // Mostrar retroalimentación personalizada
+                if (valorSeleccionado === valorCorrecto) {
+                    retroDiv.className = 'retroalimentacion retro-correcta';
+                    retroDiv.innerHTML = `<strong>Correcto.</strong> ${retroalimentaciones[nombrePregunta]}`;
+                } else {
+                    retroDiv.className = 'retroalimentacion retro-incorrecta';
+                    retroDiv.innerHTML = `<strong>Incorrecto.</strong> ${retroalimentaciones[nombrePregunta]}`;
+                }
+                retroDiv.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
